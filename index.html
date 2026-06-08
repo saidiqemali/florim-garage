@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florim Garage – Ihre Autowerkstatt in Rümlang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #c0392b;
+  --red-dark: #962d22;
+  --red-light: #e74c3c;
+  --charcoal: #1c1c1c;
+  --charcoal2: #2a2a2a;
+  --offwhite: #f9f8f6;
+  --gray-mid: #e5e3de;
+  --gray-text: #6e6b65;
+  --white: #ffffff;
+  --text-dark: #111111;
+  --text-body: #3a3a3a;
+  --accent: #c0392b;
+  --radius: 3px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-body);
+  background: var(--white);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 66px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.nav-logo span { color: var(--red-light); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+
+.nav-cta {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius);
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+.nav-cta:hover { background: var(--red-light) !important; }
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: rgba(255,255,255,0.8);
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Nav Overlay */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 66px;
+  left: 0; right: 0;
+  background: var(--charcoal);
+  z-index: 99;
+  flex-direction: column;
+  padding: 1.5rem 5%;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  gap: 0.25rem;
+}
+
+.mobile-nav.open { display: flex; }
+
+.mobile-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover, .mobile-nav a.active { color: var(--white); }
+.mobile-nav a.nav-cta-mobile {
+  color: var(--red-light) !important;
+  font-weight: 600;
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===================== HOME ===================== */
+
+/* HERO */
+.hero {
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 0 5%;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-text {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 700;
+  color: rgba(255,255,255,0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+
+.hero-accent-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--red);
+}
+
+.hero-inner {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+  padding: 5rem 0;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-eyebrow-line {
+  width: 40px;
+  height: 2px;
+  background: var(--red);
+}
+
+.hero-eyebrow span {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.hero h1 .red { color: var(--red-light); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.badge {
+  background: rgba(192,57,43,0.18);
+  border: 1px solid rgba(192,57,43,0.35);
+  color: #f1968d;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--red);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stat {
+  padding: 1.75rem 3rem;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* SECTIONS */
+section { padding: 5.5rem 5%; }
+
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-tag-line { width: 28px; height: 2px; background: var(--red); }
+.section-tag span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+
+.section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--gray-text); max-width: 520px; line-height: 1.8; }
+
+/* HOME SERVICE CARDS */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--gray-mid);
+  border: 1px solid var(--gray-mid);
+  margin-top: 3rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.service-card {
+  background: var(--white);
+  padding: 2.5rem 2rem;
+  transition: background 0.2s;
+}
+
+.service-card:hover { background: var(--offwhite); }
+
+.service-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(192,57,43,0.15);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.service-card p { font-size: 0.85rem; color: var(--gray-text); line-height: 1.65; }
+
+/* BRANDS HIGHLIGHT */
+.brands-section {
+  background: var(--charcoal);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.brands-section::before {
+  content: 'AUTO';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  font-family: 'Playfair Display', serif;
+  font-size: 200px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.brands-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.brands-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+.brand-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.brands-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.brands-stat-box {
+  border-left: 3px solid var(--red);
+  padding-left: 1.25rem;
+}
+
+.brands-stat-box .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.brands-stat-box .label { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+/* ABOUT PAGE */
+.about-hero {
+  background: var(--charcoal);
+  padding: 5rem 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--red);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-visual {
+  background: var(--charcoal);
+  border-radius: 4px;
+  aspect-ratio: 3/4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  gap: 1rem;
+}
+
+.about-visual-monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+}
+
+.about-visual-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.1em;
+}
+
+.about-visual-title {
+  font-size: 0.75rem;
+  color: var(--red-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.about-visual-bar {
+  width: 40px;
+  height: 2px;
+  background: var(--red);
+  margin: 0.5rem 0;
+}
+
+.divider { width: 40px; height: 3px; background: var(--red); margin: 1.25rem 0 2rem; }
+
+.values-list { list-style: none; margin-top: 2rem; }
+.values-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--gray-mid);
+  font-size: 0.95rem;
+}
+.values-list li:last-child { border-bottom: none; }
+
+.check {
+  width: 20px;
+  height: 20px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.check svg { width: 10px; height: 10px; stroke: var(--white); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* LEISTUNGEN */
+.leistungen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.leistung-card {
+  border: 1px solid var(--gray-mid);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.leistung-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+.leistung-header {
+  background: var(--charcoal);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 3px solid var(--red);
+}
+
+.leistung-header svg { width: 26px; height: 26px; stroke: var(--red-light); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.leistung-header h3 { color: var(--white); font-size: 0.95rem; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+.leistung-body { padding: 1.5rem; background: var(--white); }
+.leistung-body ul { list-style: none; }
+.leistung-body li { font-size: 0.88rem; color: var(--text-body); padding: 0.45rem 0; border-bottom: 1px solid var(--gray-mid); display: flex; align-items: center; gap: 0.6rem; }
+.leistung-body li:last-child { border-bottom: none; }
+.leistung-body li::before { content: '—'; color: var(--red); font-weight: 600; font-size: 0.75rem; }
+
+/* GALERIE */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.gallery-item {
+  background: var(--charcoal2);
+  border-radius: 4px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.gallery-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 20px);
+}
+
+.gallery-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  padding: 1.5rem 1rem 0.75rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.gallery-icon { stroke: rgba(192,57,43,0.5); width: 36px; height: 36px; fill: none; stroke-width: 1.2; position: relative; z-index: 1; }
+
+/* KONTAKT */
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.kontakt-item {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  align-items: flex-start;
+}
+
+.kontakt-item-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--red);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kontakt-item-icon svg { width: 22px; height: 22px; stroke: var(--white); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.kontakt-item h4 { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--gray-text); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+.kontakt-item p { font-size: 0.95rem; color: var(--text-dark); line-height: 1.6; }
+.kontakt-item a { color: var(--text-dark); text-decoration: none; }
+.kontakt-item a:hover { color: var(--red); }
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #25D366;
+  color: var(--white) !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius);
+  text-decoration: none !important;
+  letter-spacing: 0.04em;
+  margin-top: 0.75rem;
+  transition: background 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+
+.whatsapp-btn:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+.whatsapp-btn svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+.oeffnungszeiten {
+  background: var(--offwhite);
+  border: 1px solid var(--gray-mid);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.oz-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--gray-mid);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.oz-row:last-child { border-bottom: none; }
+.oz-tag { font-weight: 600; color: var(--text-dark); }
+.oz-time { color: var(--gray-text); font-size: 0.85rem; }
+.oz-closed { color: var(--red); font-size: 0.8rem; }
+
+.form-card {
+  background: var(--offwhite);
+  border: 1px solid var(--gray-mid);
+  border-radius: 4px;
+  padding: 2.5rem;
+}
+
+.form-card h3 { font-size: 1.4rem; margin-bottom: 1.75rem; }
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--red); }
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.btn-submit {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover { background: var(--red-light); }
+
+/* FOOTER */
+footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 2.5rem 5%;
+  font-size: 0.82rem;
+}
+
+footer strong { color: rgba(255,255,255,0.8); }
+
+.footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; }
+.footer-links a:hover { color: var(--red-light); }
+
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: rgba(255,255,255,0.15); margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 900px) {
+  .brands-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-visual { aspect-ratio: 16/9; }
+  .kontakt-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  section { padding: 3.5rem 5%; }
+
+  .hero { min-height: 80vh; }
+  .hero-inner { padding: 4rem 0; }
+
+  .stat { padding: 1.25rem 1.5rem; flex: 1 1 50%; }
+  .stats-bar { flex-wrap: wrap; }
+  .stat:nth-child(2) { border-right: none; }
+
+  .services-grid { grid-template-columns: 1fr 1fr; }
+
+  .leistungen-grid { grid-template-columns: 1fr; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 1.75rem; }
+
+  .oz-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+}
+
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .btn-outline { margin-left: 0; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .stat { flex: 1 1 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .stat:last-child { border-bottom: none; }
+  .footer-links { gap: 1rem; }
+  .brands-stat-box .num { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Florim <span>Garage</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">Über uns</a></li>
+    <li><a onclick="showPage('leistungen')" id="nav-leistungen">Leistungen</a></li>
+    <li><a onclick="showPage('galerie')" id="nav-galerie">Galerie</a></li>
+    <li><a onclick="showPage('kontakt')" id="nav-kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a onclick="showPage('home'); closeMobileNav()" id="mnav-home">Home</a>
+  <a onclick="showPage('about'); closeMobileNav()" id="mnav-about">Über uns</a>
+  <a onclick="showPage('leistungen'); closeMobileNav()" id="mnav-leistungen">Leistungen</a>
+  <a onclick="showPage('galerie'); closeMobileNav()" id="mnav-galerie">Galerie</a>
+  <a onclick="showPage('kontakt'); closeMobileNav()" id="mnav-kontakt" class="nav-cta-mobile">Kontakt / Termin</a>
+</div>
+
+<!-- ============ HOME ============ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-accent-line"></div>
+    <div class="hero-bg-text">GARAGE</div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Rümlang · Kanton Zürich</span>
+      </div>
+      <h1>Ihre Werkstatt.<br>Ihr <span class="red">Vertrauen.</span></h1>
+      <p class="hero-sub">34 Jahre Erfahrung. Alle Marken willkommen. Ehrliche Beratung und faire Preise.</p>
+      <div class="hero-badges">
+        <span class="badge">Alle Marken</span>
+        <span class="badge">3 Hebebühnen</span>
+        <span class="badge">6 Tage/Woche</span>
+        <span class="badge">WhatsApp Buchung</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('kontakt')">Termin via WhatsApp</button>
+        <button class="btn-outline" onclick="showPage('leistungen')">Leistungen ansehen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">34</div>
+      <div class="stat-label">Jahre Erfahrung</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Hebebühnen</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Tage pro Woche</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Transparenz</div>
+    </div>
+  </div>
+
+  <section style="background: var(--white);">
+    <div class="section-tag"><div class="section-tag-line"></div><span>Was wir bieten</span></div>
+    <h2 class="section-title">Kompetenz aus einer Hand</h2>
+    <p class="section-sub">Von der Diagnose bis zur Fertigstellung – schnell, ehrlich und zu fairen Preisen.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Motor & Antrieb</h3>
+        <p>Diagnose, Reparatur und Instandsetzung aller Motor- und Getriebekomponenten.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Bremsen & Fahrwerk</h3>
+        <p>Bremsbeläge, Scheiben, Stossdämpfer und Spureinstellung für mehr Sicherheit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Elektronik & Diagnose</h3>
+        <p>OBD-Diagnose, Steuergeräte, Sensoren – modernste Technik für alle Fahrzeuge.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Service & Inspektion</h3>
+        <p>Ölwechsel, Zahnriemen, MFK-Vorbereitung und alle Herstellerservices.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <button class="btn-primary" onclick="showPage('leistungen')">Alle Leistungen</button>
+    </div>
+  </section>
+
+  <section class="brands-section">
+    <div class="brands-inner">
+      <div>
+        <div class="section-tag"><div class="section-tag-line"></div><span>Alle Marken</span></div>
+        <h2 class="section-title" style="color: var(--white);">Ihr Auto ist bei uns<br>in besten Händen</h2>
+        <div class="divider"></div>
+        <p style="color: rgba(255,255,255,0.55); font-size: 1rem; line-height: 1.8; max-width: 420px;">Florim begann seine Laufbahn als Mechaniker mit 17 Jahren – und ist seitdem nie aufgehört. Heute, mit 34 Jahren Berufserfahrung, repariert er zuverlässig alle Fahrzeugmarken.</p>
+        <div class="brands-tags">
+          <span class="brand-tag">Volkswagen</span>
+          <span class="brand-tag">Audi</span>
+          <span class="brand-tag">BMW</span>
+          <span class="brand-tag">Mercedes</span>
+          <span class="brand-tag">Seat</span>
+          <span class="brand-tag">Škoda</span>
+          <span class="brand-tag">Toyota</span>
+          <span class="brand-tag">Ford</span>
+          <span class="brand-tag">Opel</span>
+          <span class="brand-tag">Renault</span>
+          <span class="brand-tag">Fiat</span>
+          <span class="brand-tag">Und viele mehr…</span>
+        </div>
+      </div>
+      <div class="brands-right">
+        <div class="brands-stat-box">
+          <div class="num">34</div>
+          <div class="label">Jahre als Mechaniker</div>
+        </div>
+        <div class="brands-stat-box">
+          <div class="num">51</div>
+          <div class="label">Jahre – gelebte Leidenschaft</div>
+        </div>
+        <div class="brands-stat-box">
+          <div class="num">17</div>
+          <div class="label">Alter bei Berufseinstieg</div>
+        </div>
+        <button class="btn-primary" onclick="showPage('about')" style="align-self: flex-start; margin-top: 1rem;">Über Florim</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ ÜBER UNS ============ -->
+<div class="page" id="page-about">
+
+  <div class="about-hero">
+    <div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red);"></div>
+    <div class="section-tag" style="margin-bottom:1rem;"><div class="section-tag-line"></div><span style="color:rgba(255,255,255,0.4);">Wer wir sind</span></div>
+    <h1 style="color:var(--white); font-size: clamp(2rem,4vw,3.2rem); max-width:640px;">Mechaniker mit Leib und Seele – seit 1991</h1>
+  </div>
+
+  <section style="background: var(--white);">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag"><div class="section-tag-line"></div><span>Florim persönlich</span></div>
+        <h2 class="section-title">34 Jahre. Eine Leidenschaft.</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom: 1.2rem;">Florim entschied sich schon mit 17 Jahren für die Welt der Automobile – und diese Entscheidung hat er nie bereut. Was als Lehrling begann, wurde zur Berufung. Heute, mit 51 Jahren und 34 Jahren Berufserfahrung, kennt er alle gängigen Fahrzeugmarken in- und auswendig.</p>
+        <p style="color: var(--gray-text); margin-bottom: 1.2rem;">Egal ob europäische, asiatische oder amerikanische Marke – in seiner Garage mit drei Hebebühnen in Rümlang ist jedes Fahrzeug willkommen. Er arbeitet 6 Tage die Woche – weil das Handwerk für ihn keine Last ist, sondern Freude.</p>
+        <p style="color: var(--gray-text);">Ehrlichkeit, Transparenz und persönlicher Kontakt stehen dabei immer an erster Stelle.</p>
+
+        <ul class="values-list">
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Transparente Kostenvoranschläge – keine bösen Überraschungen</span></li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Alle Fahrzeugmarken willkommen</span></li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Garage mit 3 Hebebühnen in Rümlang</span></li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Moderne Diagnosetechnik für alle Fahrzeuge</span></li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Persönliche Beratung direkt vom Inhaber</span></li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span>Buchung bequem per WhatsApp</span></li>
+        </ul>
+      </div>
+
+      <div class="about-visual">
+        <div class="about-visual-monogram">FG</div>
+        <div class="about-visual-bar"></div>
+        <div class="about-visual-name">Florim</div>
+        <div class="about-visual-title">Inhaber & Mechaniker</div>
+        <div style="position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;">
+          <div style="background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.25); border-radius: 3px; padding: 1rem; text-align: center;">
+            <div style="font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 0.25rem;">In der Branche seit</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--red-light); font-weight: 700;">1991</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ LEISTUNGEN ============ -->
+<div class="page" id="page-leistungen">
+
+  <div style="background: var(--charcoal); padding: 5rem 5% 4rem; position: relative; overflow: hidden;">
+    <div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red);"></div>
+    <div class="section-tag" style="margin-bottom:1rem;"><div class="section-tag-line"></div><span style="color:rgba(255,255,255,0.4);">Was wir tun</span></div>
+    <h1 style="color:var(--white); font-size:clamp(2rem,4vw,3.2rem);">Unsere Leistungen</h1>
+    <p style="color:rgba(255,255,255,0.45); margin-top:0.75rem; max-width:480px;">Von der Routine-Inspektion bis zur komplexen Motorenreparatur – alles aus einer Hand.</p>
+  </div>
+
+  <section>
+    <div class="leistungen-grid">
+      <div class="leistung-card">
+        <div class="leistung-header">
+          <svg viewBox="0 0 24 24"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></svg>
+          <h3>Motor & Antrieb</h3>
+        </div>
+        <div class="leistung-body"><ul>
+          <li>Motordiagnose & Reparatur</li>
+          <li>Zahnriemen / Steuerkette</li>
+          <li>Zylinderkopf & Dichtung</li>
+          <li>Turbolader</li>
+          <li>Ölwechsel & Filter</li>
+        </ul></div>
+      </div>
+      <div class="leistung-card">
+        <div class="leistung-header">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M3 17V7l3-3h8l5 5v8"/></svg>
+          <h3>Fahrwerk & Bremsen</h3>
+        </div>
+        <div class="leistung-body"><ul>
+          <li>Bremsbeläge & Scheiben</li>
+          <li>Stossdämpfer & Federn</li>
+          <li>Lenkung & Spureinstellung</li>
+          <li>Radlager</li>
+          <li>Reifenmontage & Wuchten</li>
+        </ul></div>
+      </div>
+      <div class="leistung-card">
+        <div class="leistung-header">
+          <svg viewBox="0 0 24 24"><path d="M3 12h1m16 0h1M12 3v1m0 16v1m-7-14.5.7.7m12.6-.7-.7.7m-12.6 12.6.7-.7m12.6.7-.7-.7"/><circle cx="12" cy="12" r="4"/></svg>
+          <h3>Elektrik & Elektronik</h3>
+        </div>
+        <div class="leistung-body"><ul>
+          <li>OBD-Diagnose / Fehler löschen</li>
+          <li>Batterie & Lichtmaschine</li>
+          <li>Anlasser & Sensoren</li>
+          <li>Steuergeräte</li>
+          <li>Beleuchtung & Sicherungen</li>
+        </ul></div>
+      </div>
+      <div class="leistung-card">
+        <div class="leistung-header">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg>
+          <h3>Service & Inspektion</h3>
+        </div>
+        <div class="leistung-body"><ul>
+          <li>Grosse & kleine Inspektion</li>
+          <li>Klimaservice & Desinfektion</li>
+          <li>MFK-Vorbereitung</li>
+          <li>Flüssigkeiten prüfen & nachfüllen</li>
+          <li>Standheizung</li>
+        </ul></div>
+      </div>
+      <div class="leistung-card">
+        <div class="leistung-header">
+          <svg viewBox="0 0 24 24"><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/></svg>
+          <h3>Klimaanlage</h3>
+        </div>
+        <div class="leistung-body"><ul>
+          <li>Kältemittel auffüllen</li>
+          <li>Dichtigkeitsprüfung</li>
+          <li>Kompressor & Kondensator</li>
+          <li>Pollen-/Aktivkohlefilter</li>
+          <li>Desinfektion & Geruchsentfernung</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div style="background: var(--charcoal); border-left: 4px solid var(--red); border-radius: 4px; padding: 2.5rem; margin-top: 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <p style="color: var(--red-light); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem;">Kostenlose Beratung</p>
+        <h3 style="color: var(--white); font-size: 1.4rem;">Nicht sicher was Ihr Fahrzeug braucht?</h3>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 0.4rem;">Schreiben Sie uns auf WhatsApp – Florim hilft Ihnen persönlich weiter.</p>
+      </div>
+      <a href="https://wa.me/41767796162" target="_blank" class="whatsapp-btn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Jetzt auf WhatsApp
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ GALERIE ============ -->
+<div class="page" id="page-galerie">
+
+  <div style="background: var(--charcoal); padding: 5rem 5% 4rem; position: relative;">
+    <div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red);"></div>
+    <div class="section-tag" style="margin-bottom:1rem;"><div class="section-tag-line"></div><span style="color:rgba(255,255,255,0.4);">Einblicke</span></div>
+    <h1 style="color:var(--white); font-size:clamp(2rem,4vw,3.2rem);">Unsere Galerie</h1>
+  </div>
+
+  <section>
+    <p class="section-sub">Ein Blick hinter die Kulissen – unsere Werkstatt, unsere Arbeit, unsere Leidenschaft. Garage mit 3 Hebebühnen in Rümlang.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="20" rx="2"/><path d="M10 12V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3"/><circle cx="20" cy="22" r="5"/></svg><span class="gallery-label">Werkstatt – 3 Hebebühnen</span></div>
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><circle cx="12" cy="30" r="5"/><circle cx="28" cy="30" r="5"/><path d="M7 30V18l4-8h14l5 8v12"/><path d="M17 30h6"/></svg><span class="gallery-label">Fahrzeugdiagnose</span></div>
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><path d="M20 5l3 8h8l-7 5 3 8-7-5-7 5 3-8-7-5h8z"/></svg><span class="gallery-label">Reparaturen aller Marken</span></div>
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><path d="M8 20h24M8 28h16"/><rect x="5" y="8" width="30" height="28" rx="2"/></svg><span class="gallery-label">Kundengespräch</span></div>
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><path d="M10 30a10 10 0 1 1 20 0"/><path d="M20 20v-8M14 22l-4-4M26 22l4-4"/></svg><span class="gallery-label">Motorensanierung</span></div>
+      <div class="gallery-item"><svg class="gallery-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="4"/><path d="M20 8v4M20 28v4M8 20h4M28 20h4"/></svg><span class="gallery-label">Fahrwerkskontrolle</span></div>
+    </div>
+    <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--gray-text); text-align:center;">Tipp: Ersetzen Sie die Platzhalter durch echte Fotos der Werkstatt und Fahrzeuge – das macht den grössten Eindruck!</p>
+  </section>
+
+</div>
+
+<!-- ============ KONTAKT ============ -->
+<div class="page" id="page-kontakt">
+
+  <div style="background: var(--charcoal); padding: 5rem 5% 4rem; position: relative;">
+    <div style="position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red);"></div>
+    <div class="section-tag" style="margin-bottom:1rem;"><div class="section-tag-line"></div><span style="color:rgba(255,255,255,0.4);">Jetzt melden</span></div>
+    <h1 style="color:var(--white); font-size:clamp(2rem,4vw,3.2rem);">Kontakt & Termin</h1>
+  </div>
+
+  <section>
+    <div class="kontakt-grid">
+      <div>
+        <h2 style="margin-bottom:2rem; font-size:1.4rem;">Florim freut sich auf Sie</h2>
+
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          </div>
+          <div>
+            <h4>WhatsApp / Telefon</h4>
+            <p><a href="tel:+41767796162">+41 76 779 61 62</a></p>
+            <a href="https://wa.me/41767796162" target="_blank" class="whatsapp-btn">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Jetzt auf WhatsApp schreiben
+            </a>
+          </div>
+        </div>
+
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <div><h4>Adresse</h4><p>Ifangstrasse 107A<br>8153 Rümlang</p></div>
+        </div>
+
+        <div class="oeffnungszeiten">
+          <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); margin-bottom:1rem;">Öffnungszeiten</div>
+          <div class="oz-row"><span class="oz-tag">Montag – Freitag</span><span class="oz-time">07:30 – 12:00 / 13:00 – 18:30</span></div>
+          <div class="oz-row"><span class="oz-tag">Samstag</span><span class="oz-time">07:30 – 12:00 / 13:00 – 18:30</span></div>
+          <div class="oz-row"><span class="oz-tag">Sonntag</span><span class="oz-closed">Geschlossen</span></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Nachricht senden</h3>
+        <p style="font-size: 0.88rem; color: var(--gray-text); margin-bottom: 1.75rem; margin-top: -0.75rem;">Oder schreiben Sie uns direkt auf <a href="https://wa.me/41767796162" target="_blank" style="color: var(--red); font-weight: 600;">WhatsApp</a>.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Vorname</label><input type="text" placeholder="Max"></div>
+          <div class="form-group"><label>Nachname</label><input type="text" placeholder="Mustermann"></div>
+        </div>
+        <div class="form-group"><label>Telefon / WhatsApp</label><input type="tel" placeholder="+41 79 123 45 67"></div>
+        <div class="form-group"><label>Fahrzeug</label><input type="text" placeholder="z.B. BMW 320d, Toyota Corolla, VW Golf"></div>
+        <div class="form-group">
+          <label>Ihr Anliegen</label>
+          <select>
+            <option>Reparatur / Diagnose</option>
+            <option>Inspektion / Service</option>
+            <option>Termin anfragen</option>
+            <option>Kostenschätzung</option>
+            <option>Anderes</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nachricht</label><textarea placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea></div>
+        <button class="btn-submit">Nachricht senden</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-logo">Florim Garage</div>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">Über uns</a>
+    <a onclick="showPage('leistungen')">Leistungen</a>
+    <a onclick="showPage('galerie')">Galerie</a>
+    <a onclick="showPage('kontakt')">Kontakt</a>
+  </div>
+  <p>© 2026 <strong>Florim Garage</strong> · Ifangstrasse 107A, 8153 Rümlang · Alle Rechte vorbehalten</p>
+</footer>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileNav();
+}
+
+function toggleMobileNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+</script>
+
+</body>
+</html>
